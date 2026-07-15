@@ -1,0 +1,25 @@
+{
+  "name": "myriad",
+  "version": "1.0.0",
+  "description": "Propose K varied attempts at one task, score them with a deterministic verifier, and compound the group-relative advantage — critic-free self-play, no training run.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node lib/group-advantage.cjs && node lib/myriad.cjs && node examples/demo.cjs >/dev/null && echo ok",
+    "check": "node --check lib/myriad.cjs && node --check lib/group-advantage.cjs && node --check examples/demo.cjs && node --check examples/model-echo.cjs && echo ok"
+  },
+  "keywords": [
+    "self-play",
+    "reinforcement-learning",
+    "grpo",
+    "group-relative-advantage",
+    "llm-agents",
+    "verifier-based",
+    "zero-dependencies"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

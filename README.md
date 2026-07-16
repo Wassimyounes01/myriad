@@ -76,6 +76,14 @@ node examples/demo.cjs
 
 ---
 
+## See it run
+
+<p align="center">
+  <img src="assets/product.svg" alt="MYRIAD — product shot" width="100%">
+</p>
+
+---
+
 ## Repository layout
 
 ```
@@ -88,6 +96,19 @@ myriad/
 │   └── model-echo.cjs       ← a zero-dep example model function (swap for a real LLM)
 └── data/                    ← optional cycle ledger for distillation (gitignored, auto-created)
 ```
+
+---
+
+## Concepts
+
+| Concept | Meaning |
+|---|---|
+| **Self-play cycle** | Propose K attempts at one task → fan out → score deterministically → compute group advantage → distill the winners. |
+| **Angle-varied proposals** | Each attempt approaches the task from a different declared angle, so the group explores instead of cloning itself. |
+| **Deterministic verifier** | YOU supply the scorer — a test, a checker, a measurable outcome. The system never grades its own homework. |
+| **Group advantage** | Critic-free GRPO normalization Â = (R−μ)/σ over the K rewards — relative signal with no critic model. |
+| **Distill sink** | Winners (and their advantages) flow to an optional onResult sink plus a ./data ledger for downstream learning. |
+| **Injectable model** | A model function or MYRIAD_MODEL env — the cycle runs end-to-end with an empty stub, $0. |
 
 ---
 

@@ -6,10 +6,29 @@
 
 <h1 align="center">🎲 MYRIAD</h1>
 
+Ask for several possible answers and let a rule you trust score each one. This works especially well when you can check a result with a calculation or a test.
+
+## What if only three of the six answers pass?
+
+The example asks for a prime number between 10 and 20. Of six guesses, `11`, `13` and `17` pass the check. The demo returns `11` and shows the score of every attempt, including the three failures.
+
+- **Extract a structured record** — Score candidate answers against required fields and allowed values. See which attempts came closest when none satisfied every rule.
+- **Check a calculation** — Recompute the expected total from the inputs and score each proposed answer against it. A confident explanation alone earns no credit under that rule.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and compare `best output` with `mean reward` to see how often the sample answers passed.
+
+The best candidate can still be wrong if all attempts fail. Check the winning score before accepting the answer.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>Propose K varied attempts at one task, score them with a deterministic verifier, and compound the group-relative advantage — critic-free self-play, no training run.</b><br>
   <sub>MYRIAD is self-play for LLM agents. Given a task, it proposes K attempts along fixed, distinct reasoning angles, fans them out through any model you inject, scores each with a DETERMINISTIC verifier you control (never a model grading its own work), and computes each attempt's group-relative advantage with critic-free GRPO. The best variant is the answer; the spread becomes a lesson you can distill into a policy. No gradient step, no training loop, no judge model — just structured variation plus grounded scoring, fail-open at every stage.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-F25C7A" alt="MIT">

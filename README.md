@@ -20,6 +20,18 @@ The example asks for a prime number between 10 and 20. Of six guesses, `11`, `13
 
 The best candidate can still be wrong if all attempts fail. Check the winning score before accepting the answer.
 
+## Pick a packing plan that meets both limits
+
+A single chat answer can sound convincing even when its arithmetic is wrong. Asking another assistant which plan sounds best may leave the same mistake intact.
+
+**Worked example** — You need 24 items in no more than four boxes. Available boxes hold four or six items and must be full. Score each candidate with a rule that checks box size, item total and box count. Feed the verifier six boxes of four, three boxes of six, and four boxes of six. Only the last plan satisfies every condition.
+
+**What you gain** — Inspect the individual rewards and confirm the selected answer scores 1. If no proposal passes, treat the highest score as a draft.
+
+**When to keep it simple** — Use arithmetic directly for this small example. Several model calls make more sense for complex proposals that are easy to test.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
